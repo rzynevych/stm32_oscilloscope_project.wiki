@@ -1,31 +1,26 @@
 # STM32 Oscilloscope
 
-A DIY digital oscilloscope based on the STM32F411 microcontroller, featuring ADC-based data acquisition, real-time signal processing, and a Qt desktop application for waveform visualization.
+A USB oscilloscope built around an STM32F411, an analog input frontend, and a Qt desktop application. The firmware acquires the incoming signal and selects captures; the desktop application displays the waveform and calculates measurements.
 
-## Overview
+![Qt application showing a captured LC-circuit oscillation and its controls.](imgs/ui_screen.png)
 
-The project consists of two main components:
+*Desktop application interface showing a captured oscillation in an LC circuit.*
 
-- **Firmware** — responsible for signal acquisition, data processing, triggering, and communication with the PC.
-- **Desktop application** — receives measurement data from the device and displays waveforms in real time.
+## How the system works
 
-The oscilloscope uses the STM32F411's ADC and DMA to acquire samples, while a Qt-based application provides the graphical interface for waveform visualization.
+The analog frontend adapts the input signal for the microcontroller. Firmware samples the conditioned signal, searches for a trigger, and sends a capture to the computer over USB. The Qt application turns the received samples into a voltage-versus-time plot.
 
-## Documentation
+![Signal path from the input and analog frontend through firmware and USB to the Qt waveform display.](imgs/pipeline.png)
 
-- [[System Overview](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/System-Overview)](System-Overview)
-- [[Hardware](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/Hardware)](Hardware)
-- [[Analog Frontend](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/Analog-Frontend)](Analog-Frontend)
-- [[ADC and Sampling](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/ADC-and-Sampling)](ADC-and-Sampling)
-- [[DMA](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/DMA)](DMA)
-- [[Buffer Management](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/Buffer-Management)](Buffer-Management)
-- [[Trigger System](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/Trigger-System)](Trigger-System)
-- [[Firmware Architecture](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/Firmware-Architecture)](Firmware-Architecture)
-- [[USB Communication](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/USB-Communication)](USB-Communication)
-- [[Data Protocol](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/Data-Protocol)](Data-Protocol)
-- [[Qt Application](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/Qt-Application)](Qt-Application)
-- [[Data Visualization](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/Data-Visualization)](Data-Visualization)
-- [[Performance](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/Performance)](Performance)
-- [[Limitations and Future Work](https://github.com/rzynevych/stm32_oscilloscope_project/wiki/Limitations-and-Future-Work)](Limitations-and-Future-Work)
+The project combines an analog input circuit, embedded firmware, a USB communication protocol, and a desktop application. Each part has a focused page below.
 
-*Documentation is currently under development.*
+The firmware and desktop application are maintained in separate repositories: [`stm32scope`](https://github.com/rzynevych/stm32scope) contains the firmware, and [`stm32scopeUI`](https://github.com/rzynevych/stm32scopeUI) contains the Qt application. This project tracks both as Git submodules.
+
+## Explore the project
+
+- [[System Architecture and Data Flow]] — follow a capture through the complete system.
+- [[Hardware and Analog Frontend]] — see how the input circuit conditions the signal.
+- [[Firmware Acquisition and Triggering]] — understand continuous acquisition, buffering, and trigger search.
+- [[USB CDC Protocol]] — see how captures and settings move between firmware and desktop.
+- [[Qt Application and Measurements]] — follow sample conversion, measurements, and plotting.
+- [[Measurements and Validation]] — review documented functional checks and performance estimates.
